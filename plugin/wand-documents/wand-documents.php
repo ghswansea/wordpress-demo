@@ -13,6 +13,7 @@ Version: 1.0
 
 defined('ABSPATH') || exit;
 
+// Post Types
 add_action('init', function () {
 
     register_post_type('document', [
@@ -64,6 +65,7 @@ add_action('rest_api_init', function () {
 
 });
 
+// Workflow
 // hook into the save_post action for the document post type
 // Version1 for save_post action: only update post meta, without changing post status
 /* add_action(
@@ -210,6 +212,7 @@ add_action('rest_api_init', function () {
 // Intégrer un module WordPress
 
 // Exemple : ajouter un champ métier department.
+// Metadata
 add_action('init', function () {
 
     register_post_meta('document', 'department', [
@@ -330,3 +333,7 @@ add_action(
     10,
     2
 );
+
+// Permissions
+// Permissions are handled in the REST API permission_callback above.
+// Only users with 'edit_posts' capability can create documents.
